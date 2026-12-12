@@ -45,7 +45,9 @@ jobs:
                     alpine_tag: (if .dev then "dev" else .version end),
                     tag: (if .dev then "\($python.version)-dev" else "\($python.version)-alpine\(.version)" end),
                     latest: (.latest and $python.latest),
-                    architectures: ["amd64", "aarch64"]
+                    # Match the Alpine matrix in versions.json.  The Python
+                    # package must retain all five legacy platforms as well.
+                    architectures: ["amd64", "aarch64", "armv7", "armhf", "i386"]
                   }
                 | .release_tag = ("\(.tag)-" + $release)
               ]
